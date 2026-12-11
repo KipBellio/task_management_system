@@ -1,5 +1,5 @@
 # Import functions from task_manager.task_utils package
-from task_manager.task_utils import add_task, mark_task_as_complete, view_pending_tasks, calculate_progress
+from task_utils import add_task, mark_task_as_complete, view_pending_tasks, calculate_progress
 
 # Define the main function
 def main():
@@ -19,9 +19,10 @@ def main():
             add_task(title, description, due_date)
             
         elif choice == "2":
-            view_pending_tasks() # Show them first so they know the index!
+            view_pending_tasks() 
             try:
-                index = int(input("Enter the index number of the task to mark complete: "))
+                # SUBTRACT 1 HERE to match 1-based indexing
+                index = int(input("Enter the index number of the task to mark complete: ")) - 1
                 mark_task_as_complete(index)
             except ValueError:
                 print("Error: Please enter a valid number.")
